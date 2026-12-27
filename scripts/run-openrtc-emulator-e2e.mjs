@@ -301,7 +301,8 @@ async function seedPortfolioApp() {
     status: 'active',
     capabilityManifest: {
       schemaVersion: 2,
-      avenues: { devices: false, spaces: true, rooms: false, tickets: false },
+      avenues: { devices: false, rooms: true, tickets: false },
+      rooms: { admissionMode: 'ad-hoc', managedRooms: [] },
       accessModes: { capability: true, authenticated: false },
       features: {
         durableMembership: false,

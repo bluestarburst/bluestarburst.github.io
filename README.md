@@ -14,12 +14,21 @@ pnpm dev
 
 `pnpm dev` is a live consumer-demo mode. The site has no Stripe account and no
 Firebase project in this workspace; shared cursors use the portfolio-specific
-OpenRTC public key from `VITE_OPENRTC_API_KEY` and scoped space tokens from
+OpenRTC public key from `VITE_OPENRTC_API_KEY` and ephemeral room capabilities from
 production OpenRTC. `pnpm env:setup` writes `.env.development.local`; set the
 portfolio-specific `VITE_OPENRTC_API_KEY` there for local development.
 
 Use only the portfolio OpenRTC app identity here. Do not copy Plutonium,
 Notebook, or sample-game keys into this repo.
+
+### Room policy for the next SDK release
+
+Use the portfolio developer app only. Enable capability access and Rooms, keep
+Turnstile enabled, and allow the deployed site origin. Register portfolio-cursors-0
+in Rooms with capability access, latest-state delivery and eight peers. Keep
+ad-hoc admission enabled for overflow. The 512 possible shard IDs exceed the
+100-definition limit, so predefined-only admission would block overflow.
+Upgrade the published dependency and lockfile together when 3.6.0 is available.
 
 ## Build And Deploy
 
@@ -93,23 +102,23 @@ guidance](https://developers.cloudflare.com/turnstile/troubleshooting/testing/).
 The public demo requests OpenRTC's `privacy: 'relay-only'` policy: no direct
 addresses or local discovery, and relay-only WebRTC when available. The app
 does not implement transport selection or reconnect loops. Ordinary room
-capacity may advance to the next bounded space shard; credit, provider, and
+capacity may advance to the next bounded room shard; credit, provider, and
 rate-limit denials never do so. Failed admission displays a settled status
 instead of a misleading green active-cursor count.
 
 ### Bounded overflow placement
 
-Visitors first request the same primary space, preserving discovery for ordinary
+Visitors first request the same primary room, preserving discovery for ordinary
 two-browser visits. Only an explicit capacity rejection enables overflow into a
-512-name pool of eight-member spaces (4,096 potential slots). Overflow starts at
+512-name pool of eight-member rooms (4,096 potential slots). Overflow starts at
 a random candidate, visits no candidate twice, and stops after 16 total join
-attempts. Unused names do not activate spaces. Probe exhaustion means no space
-was found within that bound, not that every space in the pool is full.
+attempts. Unused names do not activate rooms. Probe exhaustion means no room
+was found within that bound, not that every room in the pool is full.
 
 Current local placement tests use the actual helper/defaults and simulated
 authoritative capacity: all 2,000 overlapping participants are admitted for five
 reproducible random seeds, with at most 6,000 total join attempts per sample.
-They also verify primary-space co-location, immediate financial/trust denial,
+They also verify primary-room co-location, immediate financial/trust denial,
 probe bounds and departure cleanup. These are not signed-admission, shared-IP,
 cross-browser transport or cost acceptance. Failed probes must be included in
 the integrated provider-work measurements. In particular, the post-join SDK
@@ -143,12 +152,12 @@ exactly 20 publications, including the final value, plus idle/unmount checks.
 These are producer-counter tests, not measured relay byte counts or proof of the
 1,000-visit workload. The earlier cross-browser evidence above predates this
 pacing change and must be rerun before release. The later bounded overflow
-placement change above expands the candidate pool, not per-space admission or
+placement change above expands the candidate pool, not per-room admission or
 relay-only privacy.
 
 ### Pending SDK error-observation contract
 
-The settled error labels above cover rejected `spaces.join()` calls only.
+The settled error labels above cover rejected `rooms.join()` calls only.
 Published OpenRTC 2.7.0 does not expose an avenue coordination-error/status
 subscription. Its `diagnostics.onStateChange` observes peer route states;
 `diagnostics.status()` reports runtime/WASM identity, not gateway admission.

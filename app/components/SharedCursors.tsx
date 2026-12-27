@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { OpenRTC, type Client, type State, type Space } from 'openrtc';
+import { OpenRTC, type Client, type State, type Room } from 'openrtc';
 import { AsciiBackground } from './AsciiBackground';
 import { StarField, SpaceDebris } from './ThreeElements';
 import { useTheme } from './ThemeContext';
-import { cursorErrorStatus, joinAvailableSpace } from './sharedCursorsRooms';
+import { cursorErrorStatus, joinAvailableRoom } from './sharedCursorsRooms';
 import { createCursorPublisher } from './cursorPublisher';
 import { createTurnstileProvider } from './turnstile';
 
@@ -40,7 +40,7 @@ export function SharedCursors() {
     const [myMousePosition, setMyMousePosition] = useState({ x: 0, z: 0 });
     const [e2eCursorControlEnabled, setE2eCursorControlEnabled] = useState(false);
     const clientRef = useRef<Client | null>(null);
-    const spaceRef = useRef<Space | null>(null);
+    const roomRef = useRef<Room | null>(null);
     const cursorStateRef = useRef<State<CursorPosition> | null>(null);
     const cursorPublisherRef = useRef<ReturnType<typeof createCursorPublisher<CursorPosition>> | null>(null);
     const myColor = useRef(getRandomColor());
@@ -92,17 +92,17 @@ export function SharedCursors() {
                         webrtc: true,
                     },
                 });
-                const { space } = await joinAvailableSpace(client);
+                const { room } = await joinAvailableRoom(client);
 
                 if (disposed) {
-                    await space.leave();
+                    await room.leave();
                     await client.close();
                     return;
                 }
 
                 clientRef.current = client;
-                spaceRef.current = space;
-                const cursorState = space.state<CursorPosition>('cursor');
+                roomRef.current = room;
+                const cursorState = room.state<CursorPosition>('cursor');
                 cursorStateRef.current = cursorState;
                 setStatus('Joined');
                 const connectionIds = new Set<string>();
@@ -114,7 +114,7 @@ export function SharedCursors() {
                             setCursors((previous) => ({ ...previous, [peerId]: value }));
                         }
                     }),
-                    space.onConnection((connection) => {
+                    room.onConnection((connection) => {
                         if (disposed) return;
                         connectionIds.add(connection.id);
                         openRtcConnectionCountRef.current = connectionIds.size;
@@ -151,8 +151,8 @@ export function SharedCursors() {
             capabilityStopsRef.current.splice(0).forEach((stop) => stop());
             latestCursorPayloadRef.current = null;
             cursorStateRef.current = null;
-            void spaceRef.current?.leave().catch(() => {});
-            spaceRef.current = null;
+            void roomRef.current?.leave().catch(() => {});
+            roomRef.current = null;
             void clientRef.current?.close().catch(() => {});
             clientRef.current = null;
         };

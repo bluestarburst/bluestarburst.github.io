@@ -8,9 +8,9 @@ desktop/web app.
 - This site owns the workspace `.secrets` `[Portfolio App]` OpenRTC public API key, server secret, and app tag.
 - Never copy these values into `../plutonium-src/`. Plutonium has a separate OpenRTC developer app.
 - Set `VITE_OPENRTC_API_KEY` locally (see `.env.example`) and as the GitHub Actions secret used by `.github/workflows/deploy.yml`.
-- Cursor discovery uses bounded OpenRTC 2.0 capability spaces. It creates no
+- Cursor discovery uses bounded OpenRTC capability rooms. It creates no
   Firebase Auth principal or durable room membership.
-- This is the OpenRTC **space avenue**, so it uses session/live collaboration
+- This is an OpenRTC **ephemeral room**, so it uses session/live collaboration
   semantics. Do not import Plutonium's user-device persistent roster behavior
   here, and do not use this site as evidence for user-scope device retention.
 - The public shared-cursor demo must run in OpenRTC strict/privacy mode: relay-only iroh, no local discovery, WebRTC relay-only/TURN-only behavior. Do not publish direct-address tickets from this site.
@@ -37,9 +37,9 @@ stays installable by itself.
 ## Shared-cursors OpenRTC usage
 
 `app/components/SharedCursors.tsx` activates exactly one live-only capability
-space and observes its peers/connections. Pure space-shard selection lives in
+room and observes its peers/connections. Pure room-shard selection lives in
 `app/components/sharedCursorsRooms.ts` and is unit-tested. Do not reintroduce a
-durable room or a second base-space avenue.
+durable room or a second base room.
 
 ## Environments
 
