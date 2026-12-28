@@ -402,7 +402,7 @@ async function main() {
 
   const after = await durableStateSnapshot();
   if (JSON.stringify(after) !== JSON.stringify(before)) {
-    throw new Error(`Portfolio space created durable Auth/room state: before=${JSON.stringify(before)} after=${JSON.stringify(after)}`);
+    throw new Error(`Portfolio room created durable Auth/room state: before=${JSON.stringify(before)} after=${JSON.stringify(after)}`);
   }
   log(`Cursor convergence created no Auth users, rooms, memberships, or enrollments: ${JSON.stringify(after)}`);
   } finally {
