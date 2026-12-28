@@ -301,7 +301,8 @@ async function seedPortfolioApp() {
     status: 'active',
     capabilityManifest: {
       schemaVersion: 2,
-      avenues: { devices: false, spaces: true, rooms: false, tickets: false },
+      avenues: { devices: false, rooms: true, tickets: false },
+      rooms: { admissionMode: 'ad-hoc', managedRooms: [] },
       accessModes: { capability: true, authenticated: false },
       features: {
         durableMembership: false,
@@ -401,7 +402,7 @@ async function main() {
 
   const after = await durableStateSnapshot();
   if (JSON.stringify(after) !== JSON.stringify(before)) {
-    throw new Error(`Portfolio space created durable Auth/room state: before=${JSON.stringify(before)} after=${JSON.stringify(after)}`);
+    throw new Error(`Portfolio room created durable Auth/room state: before=${JSON.stringify(before)} after=${JSON.stringify(after)}`);
   }
   log(`Cursor convergence created no Auth users, rooms, memberships, or enrollments: ${JSON.stringify(after)}`);
   } finally {

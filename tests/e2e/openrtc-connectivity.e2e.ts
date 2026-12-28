@@ -102,7 +102,7 @@ async function expectExactCursor(source: Page, target: Page): Promise<CursorPosi
   return cursor!;
 }
 
-test('two independent portfolio devices exchange exact space.state cursor payloads', async ({ browser, baseURL, ignoreHTTPSErrors }) => {
+test('two independent portfolio devices exchange exact room.state cursor payloads', async ({ browser, baseURL, ignoreHTTPSErrors }) => {
   const leftContext = await browser.newContext({ baseURL, ignoreHTTPSErrors });
   const rightContext = await browser.newContext({ baseURL, ignoreHTTPSErrors });
 
