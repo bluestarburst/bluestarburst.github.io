@@ -78,7 +78,7 @@ test('cursor admission denials settle the rendered component', { timeout: 120_00
       await expect(presence).toHaveAttribute('data-openrtc-status', label, { timeout: 15_000 });
       await expect(presence).toHaveAttribute('data-openrtc-connection-count', '0');
       await expect(presence).toHaveAttribute('data-remote-cursor-count', '0');
-      assert.equal(attempts, 1, 'budget denials must not probe another space');
+      assert.equal(attempts, 1, 'budget denials must not probe another room');
       assert.equal((await page.locator('body').innerText()).includes('sensitive-denial-detail'), false);
     } finally { await context.close(); }
   });
