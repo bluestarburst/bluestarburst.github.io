@@ -21,14 +21,13 @@ portfolio-specific `VITE_OPENRTC_API_KEY` there for local development.
 Use only the portfolio OpenRTC app identity here. Do not copy Plutonium,
 Notebook, or sample-game keys into this repo.
 
-### Room policy for the next SDK release
+### Room policy
 
 Use the portfolio developer app only. Enable capability access and Rooms, keep
-Turnstile enabled, and allow the deployed site origin. Register portfolio-cursors-0
-in Rooms with capability access, latest-state delivery and eight peers. Keep
+Turnstile enabled, and allow the deployed site origin. Keep portfolio-cursors-0
+registered in Rooms with capability access, latest-state delivery and eight peers. Keep
 ad-hoc admission enabled for overflow. The 512 possible shard IDs exceed the
 100-definition limit, so predefined-only admission would block overflow.
-Upgrade the published dependency and lockfile together when 3.6.0 is available.
 
 ## Build And Deploy
 
