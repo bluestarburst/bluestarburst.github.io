@@ -105,6 +105,8 @@ export function SharedCursors() {
                 const cursorState = room.state<CursorPosition>('cursor');
                 cursorStateRef.current = cursorState;
                 setStatus('Joined');
+                // Count this visitor even when nobody else is connected.
+                updateActiveMemberCount();
                 const connectionIds = new Set<string>();
                 capabilityStopsRef.current = [
                     cursorState.watch(({ peerId, value }) => {
